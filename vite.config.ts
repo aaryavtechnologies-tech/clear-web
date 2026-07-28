@@ -10,12 +10,12 @@ export default defineConfig({
   server: {
     port: 5029,
     host: "0.0.0.0",
-    allowedHosts: ["www.crystalcleanandpest.com", "crystalcleanandpest.com"],
+    allowedHosts: ["www.crystalcleanandpest.com", "crystalcleanandpest.com", "localhost", "[IP_ADDRESS]"],
   },
   preview: {
     port: 5029,
     host: "0.0.0.0",
-    allowedHosts: ["www.crystalcleanandpest.com", "crystalcleanandpest.com"],
+    allowedHosts: ["www.crystalcleanandpest.com", "crystalcleanandpest.com", "localhost", "[IP_ADDRESS]"],
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

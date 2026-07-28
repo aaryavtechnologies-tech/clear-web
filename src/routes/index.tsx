@@ -1045,6 +1045,17 @@ function EnquiryForm() {
       const result = await response.json();
       if (result.success) {
         setSubmitted(true);
+        setForm({
+          name: "",
+          phone: "",
+          email: "",
+          suburb: "",
+          postcode: "",
+          service: "Select a service",
+          schedule: "",
+          description: "",
+        });
+        setTimeout(() => setSubmitted(false), 8000);
       } else {
         console.error(result);
         alert("Something went wrong. Please try again or contact us directly.");
@@ -1102,42 +1113,27 @@ function EnquiryForm() {
       subtitle="Fill in the details below and our team will get back to you fast."
     >
       <div className="mx-auto max-w-3xl">
-        {submitted ? (
-          <div className="reveal glass rounded-3xl p-10 text-center shadow-elevated">
+        {submitted && (
+          <div className="reveal glass mb-6 rounded-3xl p-6 text-center shadow-elevated">
             <div
-              className="mx-auto grid h-16 w-16 place-items-center rounded-2xl text-white shadow-soft"
+              className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white shadow-soft"
               style={{ backgroundImage: "var(--gradient-brand)" }}
             >
-              <CheckCircle2 className="h-8 w-8" />
+              <CheckCircle2 className="h-6 w-6" />
             </div>
-            <h3 className="mt-5 text-2xl font-extrabold tracking-tight md:text-3xl">
+            <h3 className="mt-4 text-xl font-extrabold tracking-tight md:text-2xl">
               Thank you! Your enquiry is on its way.
             </h3>
-            <p className="mt-3 text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               Your details have been successfully sent to our team. We will get
               back to you shortly.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <BrandButton href={PHONE_HREF} icon={Phone}>
-                Call {PHONE}
-              </BrandButton>
-              <BrandButton href={WHATSAPP_HREF} icon={MessageCircle} variant="secondary">
-                WhatsApp Us
-              </BrandButton>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSubmitted(false)}
-              className="mt-5 text-sm font-semibold text-brand-blue hover:underline"
-            >
-              Submit another enquiry
-            </button>
           </div>
-        ) : (
-          <form
-            onSubmit={onSubmit}
-            className="reveal grid grid-cols-1 gap-4 rounded-3xl border border-border/70 bg-white p-6 shadow-elevated sm:p-8 md:grid-cols-2"
-          >
+        )}
+        <form
+          onSubmit={onSubmit}
+          className="reveal grid grid-cols-1 gap-4 rounded-3xl border border-border/70 bg-white p-6 shadow-elevated sm:p-8 md:grid-cols-2"
+        >
             <div className="md:col-span-2">
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-muted-foreground">
                 Full Name *
@@ -1266,7 +1262,6 @@ function EnquiryForm() {
               </button>
             </div>
           </form>
-        )}
       </div>
     </Section>
   );
